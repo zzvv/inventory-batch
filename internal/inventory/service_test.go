@@ -29,6 +29,6 @@ func TestSubmitSnapshotsItemsBeforeQueueing(t *testing.T) {
 func TestSubmitRejectsInvalidItem(t *testing.T) {
 	service := NewService(&Queue{})
 	if err := service.Submit("batch-2", []Reservation{{SKU: "", Quantity: 1}}); err == nil {
-		.Fatal("Submit() error = nil, want validation error")
+		t.Fatal("Submit() error = nil, want validation error")
 	}
 }
