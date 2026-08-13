@@ -15,7 +15,7 @@ func (s *Service) Submit(batchID string, items []Reservation) error {
 			return errors.New("invalid reservation item")
 		}
 	}
-	// BUG: the queued job aliases the request slice and can be rewritten after Submit returns.
-	s.queue.Enqueue(Batch{ID: batchID, Items: items})
+	batchItems := append([]Reservation(nil), items...)
+	s.queue.Enqueue(Batch{ID: batchID, Items: batchItems})
 	return nil
 }
